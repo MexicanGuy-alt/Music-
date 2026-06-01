@@ -1,0 +1,32 @@
+Python 3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+... def main() -> None:
+...     if "user" not in st.session_state:
+...         st.session_state.user = None
+...
+...     user = st.session_state.user
+...     if not user:
+...         auth_view()
+...         return
+...
+...     with st.sidebar:
+...         st.markdown("### \ud83c\udfb5 Resonance")
+...         st.caption(f"Signed in as **{user['name']}**")
+...         page = st.radio("Navigate", ["Discover", "History", "Taste profile"], label_visibility="collapsed")
+...         if st.button("Sign out", use_container_width=True):
+...             st.session_state.user = None
+...             st.session_state.pop("last_result", None)
+...             st.rerun()
+...         if not ANTHROPIC_API_KEY:
+...             st.warning("Set the `ANTHROPIC_API_KEY` env var to enable recommendations.")
+...
+...     if page == "Discover":
+...         discover_view(user)
+...     elif page == "History":
+...         history_view(user)
+...     else:
+...         profile_view(user)
+...
+...
+... if __name__ == "__main__":
+...     main()
